@@ -66,18 +66,38 @@ app.use((error, req, res, next) => {
 });
 
 async function start() {
-    if (!process.env.MONGO_URI || Buffer.byteLength(process.env.JWT_SECRET || "") < 32) {
-        throw new Error("Missing server configuration");
+    const mongoUri = process.env.MONGO_URI?.trim();
+    if (!mongoUri) throw new Error("MONGO_URI is missing. Run npm run setup or set it in .env.");
+    if (!/^mongodb(?:\+srv)?:\/\//.test(mongoUri)) {
+        throw new Error("MONGO_URI must begin with mongodb:// or mongodb+srv://.");
     }
-    await connectDB();
-    return app.listen(Number(process.env.PORT || 5000), process.env.HOST || "0.0.0.0", () => {
-        console.log("InternManage is listening");
+    if (Buffer.byteLength(process.env.JWT_SECRET?.trim() || "") < 32) {
+        throw new Error("Set JWT_SECRET in .env to at least 32 bytes. A new .env from npm run setup includes a generated secret.");
+    }
+
+    const port = Number(process.env.PORT || 5000);
+    if (!Number.isInteger(port) || port < 0 || port > 65535) {
+        throw new Error("PORT must be a whole number from 0 to 65535.");
+    }
+    const host = process.env.HOST || "0.0.0.0";
+
+    await connectDB(mongoUri);
+    return new Promise((resolve, reject) => {
+        const server = app.listen(port, host, error => {
+            if (error) {
+                if (error.code === "EADDRINUSE") return reject(new Error("Port " + port + " is already in use. Stop the other server or choose another PORT."));
+                return reject(new Error("Could not listen on the configured HOST and PORT. Check both settings."));
+            }
+            const urlHost = host === "0.0.0.0" ? "127.0.0.1" : host.includes(":") ? "[" + host + "]" : host;
+            console.log("InternManage is listening at http://" + urlHost + ":" + server.address().port);
+            resolve(server);
+        });
     });
 }
 
 if (require.main === module) {
     start().catch(error => {
-        console.error("Startup failed. Check MONGO_URI, database connectivity, indexes and JWT_SECRET.", error.name);
+        console.error("Startup failed. " + error.message);
         process.exit(1);
     });
 }

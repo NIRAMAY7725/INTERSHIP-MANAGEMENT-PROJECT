@@ -12,7 +12,8 @@
     "test:browser": "node tests/browser.js",
     "admin": "node scripts/account.js admin",
     "password": "node scripts/account.js password",
-    "test:backup": "node tests/backup.js"
+    "test:backup": "node tests/backup.js",
+    "setup": "node scripts/setup.js"
   },
   "keywords": [],
   "author": "",

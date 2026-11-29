@@ -18,11 +18,19 @@ Install Node.js 22 or newer and start a MongoDB server. You can also use a Mongo
 git clone --branch develop/internmanage-panels https://github.com/NIRAMAY7725/INTERSHIP-MANAGEMENT-PROJECT.git
 cd INTERSHIP-MANAGEMENT-PROJECT
 npm ci
-cp .env.example .env
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+npm run setup
+npm start
 ```
 
-Put the generated value in `JWT_SECRET`, set the database name and connection string in `MONGO_URI`, then run `npm start`. Open <http://127.0.0.1:5000>. For development, `npm run dev` restarts the server on code changes.
+Setup creates a .env with a private signing secret and `mongodb://127.0.0.1:27017/internmanage`. For a different database, update `MONGO_URI` in .env. Open the URL printed by the server. For development, `npm run dev` restarts the server on code changes.
+
+On Windows, run the npm commands in PowerShell from the project folder. To check your local database, connect to `mongodb://127.0.0.1:27017/` in MongoDB Compass. If Compass reports connection refused, start the MongoDB Server service in Windows Services and try again.
+
+Setup keeps an existing .env. If you previously copied .env.example, check that `JWT_SECRET` is filled in. Generate a value locally with:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+```
 
 | Variable | Purpose |
 | --- | --- |

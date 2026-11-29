@@ -7,6 +7,25 @@ const jwt = require("jsonwebtoken");
 const { harness, password, listing, pdf, future } = require("./harness");
 const User = require("../models/User");
 
+test("startup reports missing or invalid configuration without leaking values", async () => {
+    const env = { ...process.env, MONGO_URI: "", JWT_SECRET: "", PORT: "5000" };
+    const cases = [
+        [{}, /MONGO_URI is missing/],
+        [{ MONGO_URI: "invalid-uri-value" }, /MONGO_URI must begin/],
+        [{ MONGO_URI: "mongodb://127.0.0.1:27017/internmanage" }, /Set JWT_SECRET/],
+        [{ MONGO_URI: "mongodb://127.0.0.1:27017/internmanage", JWT_SECRET: "a".repeat(32), PORT: "invalid" }, /PORT must be/],
+    ];
+    for (const [override, expected] of cases) {
+        const child = spawn(process.execPath, ["server.js"], { env: { ...env, ...override } });
+        let message = "";
+        child.stderr.setEncoding("utf8");
+        child.stderr.on("data", chunk => { message += chunk; });
+        assert.equal((await once(child, "close"))[0], 1);
+        assert.match(message, expected);
+        assert.doesNotMatch(message, /invalid-uri-value/);
+    }
+});
+
 test("role workflows against isolated MongoDB", async t => {
     const env = await harness();
     t.after(env.close);
