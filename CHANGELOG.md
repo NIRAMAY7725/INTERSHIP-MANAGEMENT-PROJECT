@@ -11,3 +11,9 @@
 - Added database administration commands, trusted account scripts, setup guidance, REST documentation and isolated verification workflows.
 - Updated vulnerable transitive and direct npm dependencies flagged by the audit.
 - Captured 37 real Chromium screenshots and verified mobile application tracking with stacked rows.
+
+## Follow-up verification
+
+- Ran the dashboard workflows in Firefox and WebKit, and accepted valid HTTP cache revalidation in browser tests.
+- Added a repeatable MongoDB archive and restore test that checks collection counts, indexes, application links and resume content.
+- Verified the production-mode app through a local HTTPS reverse proxy.

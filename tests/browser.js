@@ -1,27 +1,31 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
-const { chromium } = require("playwright");
+const { chromium, firefox, webkit } = require("playwright");
 const { harness, listing, pdf } = require("./harness");
 
 async function main() {
+    const engine = process.argv[2] || "chromium";
+    const engines = { chromium, firefox, webkit };
+    if (!Object.hasOwn(engines, engine)) throw new Error("Choose chromium, firefox or webkit");
+    const capture = engine === "chromium" && process.env.CAPTURE_SCREENSHOTS !== "0";
     const env = await harness();
     let browser;
     try {
-        browser = await chromium.launch();
+        browser = await engines[engine].launch();
         const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce", ignoreHTTPSErrors: true });
         const page = await context.newPage();
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
         page.on("console", entry => { if (entry.type() === "error") errors.push(entry.text()); });
         page.on("dialog", dialog => dialog.accept());
-        await fs.mkdir("screenshots", { recursive: true });
+        if (capture) await fs.mkdir("screenshots", { recursive: true });
 
         async function visit(path) {
             const response = await page.goto(env.base + path);
-            assert.equal(response?.status(), 200, path);
+            assert.ok([200, 304].includes(response?.status()), path + " returned " + response?.status());
         }
         async function shot(name, destination = page) {
-            await destination.screenshot({ path: "screenshots/" + name + ".png", fullPage: true, animations: "disabled" });
+            if (capture) await destination.screenshot({ path: "screenshots/" + name + ".png", fullPage: true, animations: "disabled" });
         }
         const nav = name => page.getByRole("navigation", { name: "Dashboard" }).getByRole("link", { name, exact: true }).click();
         async function ready(title) {
@@ -227,7 +231,7 @@ async function main() {
         await page.goto(env.base + "/dashboard#reports");
         await page.waitForURL("**/login");
         assert.deepEqual(errors, []);
-        console.log("Browser workflows passed in Chromium at desktop and 390px widths.");
+        console.log("Browser workflows passed in " + engine + " at desktop and 390px widths.");
     } finally {
         await browser?.close();
         await env.close();

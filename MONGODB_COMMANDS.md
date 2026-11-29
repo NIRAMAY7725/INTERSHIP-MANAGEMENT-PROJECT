@@ -87,7 +87,7 @@ mongorestore --uri='mongodb://127.0.0.1:27017' --archive=internmanage.archive.gz
 mongosh 'mongodb://127.0.0.1:27017/internmanage_restore'
 ```
 
-Compare collection counts and indexes in the restored database before switching an application to it. Restrict access to backups because they include resumes and password hashes.
+Compare collection counts and indexes in the restored database before switching an application to it. Run `npm run test:backup` to verify this procedure with a disposable local database. Restrict access to backups because they include resumes and password hashes.
 
 ## Reset a password with bcrypt
 

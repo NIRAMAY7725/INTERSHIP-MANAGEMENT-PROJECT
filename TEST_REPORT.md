@@ -1,12 +1,15 @@
 # Test report
 
-Verified on November 26, 2026 with Node.js 24, Mongoose 9.13.1, a dedicated local MongoDB process, and Playwright 1.65.1 with Chromium. Tests created fictional accounts in a disposable database.
+Verified November 26–29, 2026 with Node.js 24, Mongoose 9.13.1, a dedicated local MongoDB process, and Playwright 1.65.1 with Chromium, Firefox and WebKit. Tests created fictional accounts in a disposable database.
 
 | Check | Result |
 | --- | --- |
 | Node.js syntax checks on project JavaScript | Passed |
 | `npm test` | 7 passed, 0 failed, 0 skipped, including the parent workflow and six subtests |
 | `npm run test:browser` | Passed at 1440px desktop and 390px mobile widths |
+| Firefox and WebKit workflow runs | Passed at the same desktop and mobile widths |
+| `npm run test:backup` | Archive and restore passed with MongoDB Database Tools 100.13.0. Verified collection counts, indexes, account data, application references and PDF bytes. |
+| Local production-mode HTTPS reverse proxy | Passed for the public home page, the unauthenticated dashboard API response and rate-limit headers |
 | Standard `node server.js` startup with real MongoDB | Passed, including public home, protected route and auth throttling |
 | `npm audit` | 0 reported dependency vulnerabilities |
 | Screenshot verification | 37 captured PNG files, all decoded successfully |
@@ -23,4 +26,4 @@ The [screenshots folder](screenshots/) contains captures from the test run. It c
 
 ## Verification limits
 
-The tests used local MongoDB. Atlas connectivity, reverse-proxy deployment, Safari and Firefox, malware scanning, and CLI backup and restore were outside the executed checks.
+The tests used local MongoDB and a loopback HTTPS proxy. Atlas connectivity and a hosted deployment remain unverified. WebKit ran on Linux, so native Safari and iOS behavior remain unverified. Firefox needed a writable profile path and an isolated-workspace sandbox workaround. Malware scanning is outside the app’s PDF checks.

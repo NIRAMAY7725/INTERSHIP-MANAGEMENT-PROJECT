@@ -76,7 +76,17 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-For Linux hosts that lack browser libraries, install the Playwright system dependencies using `npx playwright install-deps chromium`. The tests start their own MongoDB and HTTP processes. The first run may require access to download the MongoDB binary. The browser test refreshes the fictional screenshot set.
+For Linux hosts that lack browser libraries, install the Playwright system dependencies using `npx playwright install-deps chromium`. The tests start their own MongoDB and HTTP processes. The first run may require access to download the MongoDB binary. The Chromium test refreshes the fictional screenshot set. Set `CAPTURE_SCREENSHOTS=0` to keep the existing files.
+
+To run the same workflow in Firefox and WebKit:
+
+```bash
+npx playwright install firefox webkit
+npm run test:browser -- firefox
+npm run test:browser -- webkit
+```
+
+With MongoDB Database Tools installed, run `npm run test:backup` to back up the isolated test database and restore it under a separate name. The check compares collection counts, indexes, account data, application references and the uploaded PDF bytes. It uses its own database process.
 
 ## Existing databases
 

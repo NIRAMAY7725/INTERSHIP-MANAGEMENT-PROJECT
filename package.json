@@ -11,7 +11,8 @@
     "test": "node --test tests/integration.test.js",
     "test:browser": "node tests/browser.js",
     "admin": "node scripts/account.js admin",
-    "password": "node scripts/account.js password"
+    "password": "node scripts/account.js password",
+    "test:backup": "node tests/backup.js"
   },
   "keywords": [],
   "author": "",
