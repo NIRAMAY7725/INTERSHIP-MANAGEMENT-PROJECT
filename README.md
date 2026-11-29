@@ -59,6 +59,8 @@ Sign in again after provisioning. Public registration offers Student and Company
 
 The root `server.js` is the application entry point. `FRONTED/` contains historical prototype files.
 
+The public image assets include generated campus photography and Lucide icons. See [the icon license](public/images/icons/LICENSE.txt).
+
 ## Demo workflow
 
 1. Register a student and company. Set up both profiles.

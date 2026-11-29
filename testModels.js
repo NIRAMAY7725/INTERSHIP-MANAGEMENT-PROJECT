@@ -1,5 +1,5 @@
 /**
- * 🧪 Model Test Script
+ * Model Test Script
  * Run:  node testModels.js
  * 
  * This connects to your MongoDB, creates a User → Post → Comment,
@@ -18,9 +18,9 @@ const Post = require("./models/Post");
 const Comment = require("./models/Comment");
 
 async function testModels() {
-    console.log("⏳ Connecting to MongoDB...\n");
+    console.log("Connecting to MongoDB...\n");
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("✅ Connected!\n");
+    console.log("Connected!\n");
 
     // ─── 1. Test User Model ────────────────────────────────
     console.log("━━━ Testing USER Model ━━━");
@@ -31,17 +31,17 @@ async function testModels() {
         password: "mypassword123",
         age: 25,
     });
-    console.log("✅ User created:", user.name, "|", user.email);
-    console.log("   → Password is hashed:", user.password !== "mypassword123" ? "YES ✅" : "NO ❌");
+    console.log("User created:", user.name, "|", user.email);
+    console.log("   → Password is hashed:", user.password !== "mypassword123" ? "YES" : "NO");
     
     // Test password matching
     const fetchedUser = await User.findById(user._id).select("+password");
     const passwordMatch = await fetchedUser.matchPassword("mypassword123");
-    console.log("   → matchPassword() works:", passwordMatch ? "YES ✅" : "NO ❌");
+    console.log("   → matchPassword() works:", passwordMatch ? "YES" : "NO");
     
     // Test JWT generation
     const token = fetchedUser.generateAuthToken();
-    console.log("   → JWT generated:", token.substring(0, 30) + "... ✅");
+    console.log("   → JWT generated:", token.substring(0, 30) + "...");
     console.log();
 
     // ─── 2. Test Post Model ────────────────────────────────
@@ -53,7 +53,7 @@ async function testModels() {
         author: user._id,
         tags: ["test", "backend"],
     });
-    console.log("✅ Post created:", post.title);
+    console.log("Post created:", post.title);
     console.log("   → Author ref:", post.author);
     console.log("   → Tags:", post.tags.join(", "));
     
@@ -70,7 +70,7 @@ async function testModels() {
         post: post._id,
         author: user._id,
     });
-    console.log("✅ Comment created:", comment.text);
+    console.log("Comment created:", comment.text);
     
     // Test populate (join both refs)
     const populatedComment = await Comment.findById(comment._id)
@@ -85,17 +85,17 @@ async function testModels() {
     await Comment.findByIdAndDelete(comment._id);
     await Post.findByIdAndDelete(post._id);
     await User.findByIdAndDelete(user._id);
-    console.log("🧹 All test documents deleted.\n");
+    console.log("All test documents deleted.\n");
 
     // ─── Done ──────────────────────────────────────────────
-    console.log("🎉 ALL MODELS PASSED! Everything works correctly.\n");
+    console.log("ALL MODELS PASSED! Everything works correctly.\n");
     
     await mongoose.disconnect();
-    console.log("📴 Disconnected from MongoDB.");
+    console.log("Disconnected from MongoDB.");
 }
 
 testModels().catch((err) => {
-    console.error("\n❌ TEST FAILED:", err.message);
+    console.error("\nTEST FAILED:", err.message);
     console.error(err);
     mongoose.disconnect();
     process.exit(1);

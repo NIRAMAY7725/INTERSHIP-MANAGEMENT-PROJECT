@@ -12,11 +12,10 @@
 </head>
 <body>
 
-    <!-- ═══ NAVBAR ═══ -->
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="/" class="navbar-brand">
-                <div class="navbar-logo">🎓</div>
+                <div class="navbar-logo"><img class="ui-icon" src="/images/icons/graduation-cap.png" alt="" /></div>
                 <div class="navbar-brand-text">
                     <h1>Intern<span>Manage</span></h1>
                     <p>Empowering Internships, Building Careers</p>
@@ -39,18 +38,17 @@
                     <span class="navbar-user-name">User</span>
                     <a href="/login" id="logoutBtn" class="btn btn-outline btn-sm">Logout</a>
                 </div>
-                <button class="navbar-toggle" id="navToggle" aria-label="Toggle menu">
+                <button class="navbar-toggle" id="navToggle" aria-label="Toggle menu" type="button" aria-controls="navMenu" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- ═══ LOGIN FORM ═══ -->
     <div class="auth-page">
         <div class="auth-card">
             <div class="auth-header">
-                <div class="auth-logo">🎓</div>
+                <div class="auth-logo"><img class="ui-icon" src="/images/icons/graduation-cap.png" alt="" /></div>
                 <h2>Welcome Back!</h2>
                 <p>Sign in to your InternManage account</p>
             </div>
@@ -59,7 +57,7 @@
                 <div class="form-group">
                     <label class="form-label" for="loginEmail">Email Address</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">✉️</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/mail.png" alt="" /></span>
                         <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" required />
                     </div>
                 </div>
@@ -67,10 +65,10 @@
                 <div class="form-group">
                     <label class="form-label" for="loginPassword">Password</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">🔒</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/lock-keyhole.png" alt="" /></span>
                         <div class="password-wrapper wide">
                             <input type="password" class="form-input password-input" id="loginPassword" placeholder="Enter your password" required minlength="6" />
-                            <button type="button" class="password-toggle">👁️</button>
+                            <button type="button" class="password-toggle" aria-label="Show password"><img class="ui-icon" src="/images/icons/eye.png" alt="" /></button>
                         </div>
                     </div>
                 </div>

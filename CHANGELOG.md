@@ -17,3 +17,9 @@
 - Ran the dashboard workflows in Firefox and WebKit, and accepted valid HTTP cache revalidation in browser tests.
 - Added a repeatable MongoDB archive and restore test that checks collection counts, indexes, application links and resume content.
 - Verified the production-mode app through a local HTTPS reverse proxy.
+
+## Public website cleanup
+
+- Replaced emoji with locally hosted Lucide PNG icons and added generated campus photos to About and Contact.
+- Consolidated shared form handling and simplified navigation and account code. Added accessible labels to the password visibility and mobile menu buttons.
+- Refreshed the nine public-page screenshots and checked image loading, password visibility, and mobile keyboard navigation.

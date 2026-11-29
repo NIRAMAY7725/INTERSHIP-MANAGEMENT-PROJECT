@@ -12,11 +12,10 @@
 </head>
 <body>
 
-    <!-- ═══ NAVBAR ═══ -->
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="/" class="navbar-brand">
-                <div class="navbar-logo">🎓</div>
+                <div class="navbar-logo"><img class="ui-icon" src="/images/icons/graduation-cap.png" alt="" /></div>
                 <div class="navbar-brand-text">
                     <h1>Intern<span>Manage</span></h1>
                     <p>Empowering Internships, Building Careers</p>
@@ -39,33 +38,31 @@
                     <span class="navbar-user-name">User</span>
                     <a href="/login" id="logoutBtn" class="btn btn-outline btn-sm">Logout</a>
                 </div>
-                <button class="navbar-toggle" id="navToggle" aria-label="Toggle menu">
+                <button class="navbar-toggle" id="navToggle" aria-label="Toggle menu" type="button" aria-controls="navMenu" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- ═══ REGISTER FORM ═══ -->
     <div class="auth-page">
         <div class="auth-card auth-card-lg">
             <div class="auth-header">
-                <div class="auth-logo">🎓</div>
+                <div class="auth-logo"><img class="ui-icon" src="/images/icons/graduation-cap.png" alt="" /></div>
                 <h2>Create Account</h2>
                 <p>Join InternManage and start your journey</p>
             </div>
 
             <form id="registerForm" class="auth-form">
-                <!-- Role Selector -->
                 <div class="auth-card-form-group">
                     <label class="form-label">I am a...</label>
                     <div class="role-selector">
                         <button type="button" class="role-option selected" data-role="user" aria-pressed="true">
-                            <span class="role-option-icon" aria-hidden="true">👨‍🎓</span>
+                            <span class="role-option-icon" aria-hidden="true"><img class="ui-icon" src="/images/icons/graduation-cap.png" alt="" /></span>
                             <span class="role-option-label">Student</span>
                         </button>
                         <button type="button" class="role-option" data-role="company" aria-pressed="false">
-                            <span class="role-option-icon" aria-hidden="true">🏢</span>
+                            <span class="role-option-icon" aria-hidden="true"><img class="ui-icon" src="/images/icons/building-2.png" alt="" /></span>
                             <span class="role-option-label">Company</span>
                         </button>
                     </div>
@@ -74,7 +71,7 @@
                 <div class="form-group">
                     <label class="form-label" for="registerName">Full Name</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">👤</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/user-round.png" alt="" /></span>
                         <input type="text" class="form-input" id="registerName" placeholder="Enter your full name" required minlength="2" maxlength="50" />
                     </div>
                 </div>
@@ -82,7 +79,7 @@
                 <div class="form-group">
                     <label class="form-label" for="registerEmail">Email Address</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">✉️</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/mail.png" alt="" /></span>
                         <input type="email" class="form-input" id="registerEmail" placeholder="Enter your email" required />
                     </div>
                 </div>
@@ -90,10 +87,10 @@
                 <div class="form-group">
                     <label class="form-label" for="registerPassword">Password</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">🔒</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/lock-keyhole.png" alt="" /></span>
                         <div class="password-wrapper wide">
                             <input type="password" class="form-input password-input" id="registerPassword" placeholder="Create a password (min 8 chars)" required minlength="8" />
-                            <button type="button" class="password-toggle">👁️</button>
+                            <button type="button" class="password-toggle" aria-label="Show password"><img class="ui-icon" src="/images/icons/eye.png" alt="" /></button>
                         </div>
                     </div>
                 </div>
@@ -101,10 +98,10 @@
                 <div class="form-group">
                     <label class="form-label" for="registerConfirmPassword">Confirm Password</label>
                     <div class="form-input-icon">
-                        <span class="input-icon">🔒</span>
+                        <span class="input-icon"><img class="ui-icon" src="/images/icons/lock-keyhole.png" alt="" /></span>
                         <div class="password-wrapper wide">
                             <input type="password" class="form-input password-input" id="registerConfirmPassword" placeholder="Confirm your password" required minlength="8" />
-                            <button type="button" class="password-toggle">👁️</button>
+                            <button type="button" class="password-toggle" aria-label="Show password"><img class="ui-icon" src="/images/icons/eye.png" alt="" /></button>
                         </div>
                     </div>
                 </div>

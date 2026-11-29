@@ -7,7 +7,7 @@ async function main() {
     const engine = process.argv[2] || "chromium";
     const engines = { chromium, firefox, webkit };
     if (!Object.hasOwn(engines, engine)) throw new Error("Choose chromium, firefox or webkit");
-    const capture = engine === "chromium" && process.env.CAPTURE_SCREENSHOTS !== "0";
+    const capture = engine === "chromium" && (process.env.CAPTURE_SCREENSHOTS ?? "all");
     const env = await harness();
     let browser;
     try {
@@ -18,14 +18,14 @@ async function main() {
         page.on("pageerror", error => errors.push(error.message));
         page.on("console", entry => { if (entry.type() === "error") errors.push(entry.text()); });
         page.on("dialog", dialog => dialog.accept());
-        if (capture) await fs.mkdir("screenshots", { recursive: true });
+        if (capture && capture !== "0") await fs.mkdir("screenshots", { recursive: true });
 
         async function visit(path) {
             const response = await page.goto(env.base + path);
             assert.ok([200, 304].includes(response?.status()), path + " returned " + response?.status());
         }
-        async function shot(name, destination = page) {
-            if (capture) await destination.screenshot({ path: "screenshots/" + name + ".png", fullPage: true, animations: "disabled" });
+        async function shot(name, destination = page, publicPage = false) {
+            if (capture === "all" || (capture === "public" && publicPage)) await destination.screenshot({ path: "screenshots/" + name + ".png", fullPage: true, animations: "disabled" });
         }
         const nav = name => page.getByRole("navigation", { name: "Dashboard" }).getByRole("link", { name, exact: true }).click();
         async function ready(title) {
@@ -49,9 +49,28 @@ async function main() {
         for (const [path, name] of [["/", "home"], ["/about", "about"], ["/features", "features"], ["/how-it-works", "how-it-works"],
             ["/contact", "contact"], ["/login", "login"], ["/register", "registration"], ["/privacy", "privacy-policy"], ["/terms", "terms"]]) {
             await visit(path);
+            await page.locator("img").evaluateAll(images => Promise.all(images.map(image => {
+                image.loading = "eager";
+                return image.decode();
+            })));
             await page.evaluate(() => document.fonts.ready.then(() => undefined));
-            await shot(name);
+            await shot(name, page, true);
         }
+        await visit("/login");
+        await page.getByRole("button", { name: "Show password" }).click();
+        assert.equal(await page.locator("#loginPassword").getAttribute("type"), "text");
+        await page.getByRole("button", { name: "Hide password" }).click();
+        assert.equal(await page.locator("#loginPassword").getAttribute("type"), "password");
+
+        await page.setViewportSize({ width: 390, height: 844 });
+        await visit("/");
+        const menu = page.getByRole("button", { name: "Toggle menu" });
+        await menu.click();
+        assert.equal(await menu.getAttribute("aria-expanded"), "true");
+        await page.keyboard.press("Escape");
+        assert.equal(await menu.getAttribute("aria-expanded"), "false");
+        await page.setViewportSize({ width: 1440, height: 1000 });
+
         await visit("/");
         for (const name of ["About", "Features", "How It Works", "Contact"]) {
             const item = page.locator("#navMenu").getByRole("link", { name, exact: true });
@@ -65,6 +84,7 @@ async function main() {
         await page.locator("#contactMessage").fill("Can I see my interview schedule in the student dashboard?");
         await page.locator("#contactForm button[type=submit]").click();
         await page.getByText("Message sent successfully", { exact: false }).waitFor();
+        await page.locator('.toast img').evaluate(image => image.decode());
 
         await visit("/register");
         await page.locator("#registerName").fill("Aarav Mehta");
